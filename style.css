@@ -281,6 +281,11 @@ body {
         background-color: var(--sidebar-bg);
     }
     
+    .logo {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    
     .logo-text {
         font-size: 20px; /* 모바일 로고 타이틀 크기 축소 */
     }
@@ -293,20 +298,25 @@ body {
     .nav-menu {
         flex-direction: row;
         margin-top: 0;
-        gap: 12px; /* 메뉴 항목 간 간격 좁힘 */
+        gap: 16px; /* 한 줄 정렬에 맞춰 항목 간 여백 넉넉히 확보 */
         overflow-x: auto;
         padding-bottom: 5px;
         -webkit-overflow-scrolling: touch;
+        flex-grow: 1;
+        min-width: 0;
+        margin-left: 24px; /* 로고와 메뉴 사이 공간 확보 */
     }
     
     .nav-item {
-        font-size: 11px; /* 탭 메뉴 글자 크기 축소 */
+        font-size: 13px; /* 줄바꿈 걱정이 없으므로 가독성을 위해 최대로 키운 크기 */
         gap: 4px;
         padding: 4px 0;
+        white-space: nowrap; /* 절대 줄바꿈이 일어나지 않고 한 줄로 강제 고정 */
+        flex-shrink: 0; /* 글자가 찌그러지지 않도록 방어 */
     }
     
     .nav-num {
-        font-size: 9px; /* 탭 메뉴 숫자 크기 축소 */
+        font-size: 9px; /* 탭 메뉴 숫자 크기 */
         width: auto;
     }
     
