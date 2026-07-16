@@ -274,7 +274,7 @@ body {
         height: 70px;
         border-right: none;
         border-bottom: 1px solid var(--border-color);
-        padding: 10px 20px;
+        padding: 10px clamp(10px, 2vw, 20px); /* 화면 크기에 맞게 패딩 유연하게 조절 */
         flex-direction: row;
         align-items: center;
         z-index: 100;
@@ -287,36 +287,41 @@ body {
     }
     
     .logo-text {
-        font-size: 20px; /* 모바일 로고 타이틀 크기 축소 */
+        font-size: clamp(16px, 1.5vw + 8px, 20px); /* 로고 크기도 비율에 맞추어 축소 */
     }
     
     .logo-sub {
-        font-size: 8px; /* 모바일 로고 서브타이틀 크기 축소 */
-        letter-spacing: 1px;
+        font-size: clamp(6.5px, 0.7vw + 1px, 8px); /* 서브 타이틀 크기 축소 */
+        letter-spacing: 0.5px;
     }
     
     .nav-menu {
         flex-direction: row;
         margin-top: 0;
-        gap: 16px; /* 한 줄 정렬에 맞춰 항목 간 여백 넉넉히 확보 */
-        overflow-x: auto;
-        padding-bottom: 5px;
-        -webkit-overflow-scrolling: touch;
+        gap: clamp(4px, 1vw, 16px); /* 화면 크기에 맞게 여백이 줄어듦 */
+        overflow: hidden; /* 스크롤바가 절대 뜨지 않도록 처리 */
         flex-grow: 1;
         min-width: 0;
-        margin-left: 24px; /* 로고와 메뉴 사이 공간 확보 */
+        margin-left: clamp(10px, 2.5vw, 24px); /* 로고와 메뉴 사이 공간 유연하게 확보 */
     }
     
     .nav-item {
-        font-size: 13px; /* 줄바꿈 걱정이 없으므로 가독성을 위해 최대로 키운 크기 */
-        gap: 4px;
+        flex: 1; /* 어중간한 화면 크기에서도 빈 공간이 보이지 않도록 가득 채움 (width fill) */
+        justify-content: center; /* 텍스트 정중앙 정렬 */
+        font-size: clamp(8px, 0.9vw + 3.5px, 13px); /* 화면 사이즈에 맞게 글자 크기가 비율대로 축소 */
+        gap: clamp(2px, 0.4vw, 4px);
         padding: 4px 0;
         white-space: nowrap; /* 절대 줄바꿈이 일어나지 않고 한 줄로 강제 고정 */
-        flex-shrink: 0; /* 글자가 찌그러지지 않도록 방어 */
+        flex-shrink: 1; /* 화면 크기에 맞게 축소 허용 */
+        min-width: 0; /* flex 아이템이 콘텐츠 크기 이하로 축소되도록 허용 */
+    }
+    
+    .nav-label {
+        letter-spacing: clamp(-0.3px, 0.1vw - 0.2px, 1px); /* 자간도 화면이 좁아지면 살짝 좁혀 공간 확보 */
     }
     
     .nav-num {
-        font-size: 9px; /* 탭 메뉴 숫자 크기 */
+        font-size: clamp(6.5px, 0.7vw + 1px, 9px); /* 탭 메뉴 숫자 크기 비율 축소 */
         width: auto;
     }
     
@@ -339,6 +344,44 @@ body {
         bottom: 20px;
         right: 20px;
         padding: 6px 12px;
+    }
+}
+
+/* 768px 이하 태블릿 및 모바일 기기 대응 (독립 블록) */
+@media (max-width: 768px) {
+    .sidebar {
+        padding: 10px 12px; /* 좌우 여백을 더 축소하여 가로 공간 확보 */
+        height: 60px;
+    }
+    
+    .logo-text {
+        font-size: clamp(14px, 2vw + 8px, 17px); /* 로고 타이틀 크기 추가 축소 */
+    }
+    
+    .logo-sub {
+        display: none; /* 서브타이틀 숨김 */
+    }
+    
+    .nav-menu {
+        margin-left: clamp(8px, 2vw, 16px); /* 로고와 메뉴 사이 여백 최소화 */
+        gap: clamp(4px, 1vw, 8px);
+    }
+    
+    .nav-item {
+        font-size: clamp(8.5px, 1.8vw + 3px, 11px); /* 텍스트가 겹치지 않는 선에서 최대한 축소 */
+        gap: 0px;
+    }
+    
+    .nav-num {
+        display: none; /* 번호(00, 01 등)를 숨겨서 텍스트 가로 공간을 획기적으로 확보 */
+    }
+    
+    .nav-label {
+        letter-spacing: -0.3px; /* 자간을 아주 좁게 주어 글자 가독성 유지하며 폭 축소 */
+    }
+    
+    .content-container {
+        margin-top: 60px; /* 상단바 높이가 60px로 줄어듦에 따라 조정 */
     }
 }
 
