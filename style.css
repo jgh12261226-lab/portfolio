@@ -281,13 +281,33 @@ body {
         background-color: var(--sidebar-bg);
     }
     
+    .logo-text {
+        font-size: 20px; /* 모바일 로고 타이틀 크기 축소 */
+    }
+    
+    .logo-sub {
+        font-size: 8px; /* 모바일 로고 서브타이틀 크기 축소 */
+        letter-spacing: 1px;
+    }
+    
     .nav-menu {
         flex-direction: row;
         margin-top: 0;
-        gap: 15px;
+        gap: 12px; /* 메뉴 항목 간 간격 좁힘 */
         overflow-x: auto;
         padding-bottom: 5px;
         -webkit-overflow-scrolling: touch;
+    }
+    
+    .nav-item {
+        font-size: 11px; /* 탭 메뉴 글자 크기 축소 */
+        gap: 4px;
+        padding: 4px 0;
+    }
+    
+    .nav-num {
+        font-size: 9px; /* 탭 메뉴 숫자 크기 축소 */
+        width: auto;
     }
     
     .nav-item::after {
