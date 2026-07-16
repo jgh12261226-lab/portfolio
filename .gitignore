@@ -1,0 +1,5 @@
+parse_figma.py
+parse_figma.js
+.gemini/
+.agents/
+*.log
