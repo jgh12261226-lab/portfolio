@@ -191,74 +191,6 @@ body {
     border-radius: 0; /* 이미지 곡률 제거 */
 }
 
-/* 플로팅 컨트롤러 */
-.floating-controls {
-    position: fixed;
-    bottom: 40px;
-    right: 40px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: rgba(18, 18, 21, 0.7);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--border-color);
-    border-radius: 30px;
-    padding: 8px 16px;
-    z-index: 1000;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-
-.control-btn {
-    background: none;
-    border: none;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    color: var(--text-secondary);
-}
-
-.control-btn svg {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
-}
-
-.control-btn:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--text-primary);
-}
-
-.control-btn:active {
-    transform: scale(0.95);
-}
-
-.top-btn {
-    border-left: 1px solid var(--border-color);
-    border-radius: 0;
-    padding-left: 12px;
-    width: 32px;
-    margin-left: 4px;
-}
-
-.slide-indicator {
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    min-width: 50px;
-    text-align: center;
-    user-select: none;
-}
-
-#current-slide-num {
-    color: var(--text-primary);
-}
 
 /* 반응형 모바일 대응 */
 @media (max-width: 1024px) {
@@ -340,11 +272,6 @@ body {
         margin-top: 70px; /* 상단 고정바 높이만큼 첫 페이지 밀기 */
     }
     
-    .floating-controls {
-        bottom: 20px;
-        right: 20px;
-        padding: 6px 12px;
-    }
 }
 
 /* 768px 이하 태블릿 및 모바일 기기 대응 (독립 블록) */

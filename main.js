@@ -1,11 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     const slides = document.querySelectorAll('.slide-section');
     const navItems = document.querySelectorAll('.nav-item');
-    const currentSlideNum = document.getElementById('current-slide-num');
-    const btnPrev = document.getElementById('btn-prev');
-    const btnNext = document.getElementById('btn-next');
-    const btnTop = document.getElementById('btn-top');
     
+
     let activeSlideIndex = 0;
 
     // --- 1. Intersection Observer로 현재 활성화된 슬라이드 인덱스 감지 ---
@@ -22,9 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const slideIndex = parseInt(slideId.split('-')[1]) - 1;
                 activeSlideIndex = slideIndex;
                 
-                // 인디케이터 업데이트
-                currentSlideNum.textContent = activeSlideIndex + 1;
-                
+
                 // 좌측 메뉴 활성화 업데이트 (현재 슬라이드가 속한 프로젝트 감지)
                 updateActiveMenu(entry.target);
             }
@@ -50,25 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- 3. 컨트롤러 버튼 동작 (이전/다음/TOP) ---
-    btnPrev.addEventListener('click', () => {
-        if (activeSlideIndex > 0) {
-            scrollToSlide(activeSlideIndex - 1);
-        }
-    });
-
-    btnNext.addEventListener('click', () => {
-        if (activeSlideIndex < slides.length - 1) {
-            scrollToSlide(activeSlideIndex + 1);
-        }
-    });
-
-    btnTop.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
 
     function scrollToSlide(index) {
         if (index < 0 || index >= slides.length) return;
